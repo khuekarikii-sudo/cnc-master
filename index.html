@@ -161,4 +161,6 @@ function importProgress(e){let f=e.target.files[0];if(!f)return;let r=new FileRe
 renderLessons();updateProgress();renderQuiz();drawSim();
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;b.hidden=true}});
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+</script>
+<script src="advanced-curriculum.js" defer></script>
+</body></html>

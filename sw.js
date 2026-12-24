@@ -1,4 +1,4 @@
-const CACHE='cncmaster-v1-10';
+const CACHE='cncmaster-v1-11';
 const FILES=['./','./index.html','./simulator3d.html','./pro-interface.css','./advanced-curriculum.js','./manifest.webmanifest','./assets/icon.svg','./assets/cnc-mill.png','./assets/app-preview.png','./assets/axis-mill.svg','./assets/axis-lathe.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));

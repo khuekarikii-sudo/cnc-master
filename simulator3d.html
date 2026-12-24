@@ -8,6 +8,24 @@
 <div class="field"><label>Kiểu máy</label><select id="machine" onchange="changeMachine()"><option value="mill5">Phay 5 trục – bàn A/C</option><option value="mill3">Phay 3 trục – bàn cố định</option><option value="lathe">Tiện CNC – phôi quay C</option></select></div>
 <div class="readout"><div><b id="x">0</b><small>X mm</small></div><div><b id="y">0</b><small>Y mm</small></div><div><b id="z">60</b><small>Z mm</small></div><div><b id="a">0°</b><small>A</small></div><div><b id="c">0°</b><small>C</small></div></div>
 <div class="progress"><i id="bar"></i></div><p class="muted" id="statusText">Nạp chương trình mẫu để bắt đầu.</p>
+<div class="section"><b>1 · Thiết lập máy & gá đặt</b>
+<p class="muted">Thông số mẫu học tập; chưa phải dữ liệu chính xác của model OEM.</p>
+<div class="field"><label>Kiểu gá phôi</label><select id="workholding"><option value="vise">Ê-tô phay</option><option value="chuck3">Mâm cặp 3 chấu</option><option value="chuck4">Mâm cặp 4 chấu</option><option value="collet">Collet</option></select></div>
+<div class="field"><label>Vật liệu phôi</label><select id="material"><option value="al">Nhôm</option><option value="steel">Thép</option><option value="brass">Đồng thau</option><option value="plastic">Nhựa kỹ thuật</option></select></div>
+<div class="field"><label>Đường kính phôi (mm)</label><input id="stockDia" type="number" min="5" max="250" value="60" style="width:100%;padding:8px"></div>
+<div class="field"><label>Chiều dài phôi (mm)</label><input id="stockLen" type="number" min="10" max="500" value="100" style="width:100%;padding:8px"></div>
+<div class="field"><label>Chiều cao phôi (mm)</label><input id="stockHeight" type="number" min="5" max="200" value="30" style="width:100%;padding:8px"></div>
+<div class="field"><label>Loại dao</label><select id="toolType"><option value="endmill">Dao phay ngón</option><option value="ball">Dao cầu</option><option value="drill">Mũi khoan</option><option value="turn">Dao tiện</option></select></div>
+<div class="field"><label>Mã dao / đường kính (mm)</label><div style="display:flex;gap:6px"><input id="toolNo" value="T01" style="width:35%;padding:8px"><input id="toolDia" type="number" value="10" min=".5" max="40" style="width:65%;padding:8px"></div></div>
+<div class="field"><label>Chiều dài dao (mm)</label><input id="toolLen" type="number" value="80" min="10" max="300" style="width:100%;padding:8px"></div>
+<div class="field"><label>Giới hạn spindle (RPM)</label><input id="rpmSet" type="number" value="2400" min="100" max="30000" style="width:100%;padding:8px"></div>
+<div class="field"><label>Feed override <b id="feedText">100%</b></label><input id="feedOverride" type="range" min="10" max="150" step="5" value="100"></div>
+<div class="field"><label>G54 X / Y / Z (mm)</label><div style="display:flex;gap:5px"><input id="g54x" type="number" value="0" style="width:33%;padding:8px"><input id="g54y" type="number" value="0" style="width:33%;padding:8px"><input id="g54z" type="number" value="0" style="width:33%;padding:8px"></div></div>
+<div class="field"><label><input id="coolant" type="checkbox" style="width:auto"> Tưới nguội mô phỏng</label></div>
+<div class="buttons"><button onclick="applySetup()">Áp dụng thiết lập</button><button class="alt" onclick="resetSetup()">Mặc định</button></div>
+<p class="muted" id="setupMessage">Chưa áp dụng.</p></div>
+<div class="section"><b>2 · Chạy thử 4D</b><div class="field"><label>Thanh thời gian <b id="timelineText">0%</b></label><input id="timeline" type="range" min="0" max="100" value="0" oninput="seekProgram(this.value)"></div>
+<div class="buttons"><button onclick="dryRun()">Chạy khô</button><button class="alt" onclick="toggleCutMode()">Đổi chế độ bóc phôi</button></div><p class="muted" id="dryRunText">Có bóc phôi voxel minh họa.</p></div>
 <div class="section"><b>Chương trình G-code</b><textarea id="code">%
 O0500 (5 AXIS DEMO)
 G21 G90 G54
